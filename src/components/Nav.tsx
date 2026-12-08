@@ -59,8 +59,8 @@ export function Nav() {
       data-open={open ? "true" : "false"}
     >
       <div className={`wrap ${s.bar}`}>
-        <a href="#inicio" className={s.brand} aria-label="Crescit, volver al inicio" onClick={() => setOpen(false)}>
-          <Logo className={s.logo} starColor="var(--red)" wordColor="var(--bone)" title="Crescit" />
+        <a href="#inicio" className={s.brand} aria-label="Masic, volver al inicio" onClick={() => setOpen(false)}>
+          <Logo className={s.logo} title="Masic" aria-hidden="true" />
         </a>
 
         <nav aria-label="Principal" className={s.links}>

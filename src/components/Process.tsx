@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { goToContact } from "@/lib/contact-store";
 import { Button, ArrowRight } from "./ui/Button";
-import { Star } from "./ui/brand";
+import { Mark } from "./ui/brand";
 import s from "./Process.module.css";
 
 const STEPS = [
@@ -63,7 +63,7 @@ export function Process() {
         scrollTrigger: { trigger: list, start: "top 58%", end: "bottom 58%", scrub: 0.5 },
       });
       tl.fromTo(el.querySelector(`.${s.fill}`), { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0);
-      tl.fromTo(el.querySelector(`.${s.marker}`), { top: "0%", rotate: 0 }, { top: "100%", rotate: 540, duration: 1 }, 0);
+      tl.fromTo(el.querySelector(`.${s.track}`), { yPercent: 0 }, { yPercent: 100, duration: 1 }, 0);
     },
     { scope: root },
   );
@@ -95,7 +95,9 @@ export function Process() {
         <div className={s.list}>
           <span className={s.rail} aria-hidden="true">
             <i className={s.fill} />
-            <Star className={s.marker} />
+            <span className={s.track}>
+              <Mark className={s.marker} />
+            </span>
           </span>
           <ol>
           {STEPS.map((step, i) => (

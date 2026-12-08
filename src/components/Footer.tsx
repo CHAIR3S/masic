@@ -5,7 +5,7 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { scrollToId } from "@/lib/contact-store";
 import { site } from "@/lib/site";
 import { RollText } from "./ui/Button";
-import { Star, Wordmark } from "./ui/brand";
+import { Mark, Wordmark } from "./ui/brand";
 import s from "./Footer.module.css";
 
 const LINKS = [
@@ -13,6 +13,7 @@ const LINKS = [
   { id: "diagnostico", label: "Diagnóstico" },
   { id: "proyectos", label: "Proyectos" },
   { id: "metodo", label: "Cómo trabajamos" },
+  { id: "preguntas", label: "Preguntas frecuentes" },
   { id: "contacto", label: "Contacto" },
 ];
 
@@ -33,11 +34,6 @@ export function Footer() {
           scrollTrigger: { trigger: el, start: "top 85%", end: "bottom bottom", scrub: 0.6 },
         },
       );
-      gsap.fromTo(
-        el.querySelector(`.${s.star}`),
-        { rotate: -90 },
-        { rotate: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom bottom", scrub: 0.6 } },
-      );
     },
     { scope: root },
   );
@@ -46,10 +42,10 @@ export function Footer() {
     <footer ref={root} className={s.footer}>
       <div className={`wrap ${s.top}`}>
         <div className={s.about}>
-          <Star className={s.star} />
+          <Mark className={s.symbol} />
           <p>
-            <em>Crescit</em>, del latín: «crece». Hacemos software para que las empresas crezcan sin que su forma de
-            trabajar se quede atrás.
+            <em>Masic</em> es un estudio de software a medida en España. Hacemos webs, sistemas de gestión y
+            automatizaciones para que las empresas crezcan sin que su forma de trabajar se quede atrás.
           </p>
         </div>
 
@@ -90,7 +86,7 @@ export function Footer() {
       </div>
 
       <div className={`wrap ${s.base}`}>
-        <p>© 2026 Crescit. Estudio de software a medida en España.</p>
+        <p>© 2026 Masic. Desarrollo de software a medida en España.</p>
       </div>
     </footer>
   );

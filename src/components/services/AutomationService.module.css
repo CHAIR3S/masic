@@ -2,8 +2,8 @@
   position: relative;
   padding-block: clamp(96px, 13vh, 160px);
   background:
-    radial-gradient(80vw 55vh at 50% 105%, rgba(142, 11, 22, 0.42), transparent 70%),
-    radial-gradient(50vw 40vh at 0% 0%, rgba(142, 11, 22, 0.16), transparent 70%),
+    radial-gradient(80vw 55vh at 50% 105%, rgba(84, 46, 222, 0.42), transparent 70%),
+    radial-gradient(50vw 40vh at 0% 0%, rgba(84, 46, 222, 0.16), transparent 70%),
     var(--void);
   border-top: 1px solid var(--line);
   overflow: hidden;
@@ -34,7 +34,7 @@
   content: "";
   width: 7px;
   height: 7px;
-  background: var(--red);
+  background: var(--accent);
   transform: rotate(45deg);
 }
 
@@ -126,9 +126,9 @@
   display: flex;
   flex-direction: column;
   min-height: 320px;
-  border: 1px solid color-mix(in srgb, var(--red) calc(var(--on) * 55%), var(--line));
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--on) * 55%), var(--line));
   background:
-    linear-gradient(180deg, rgba(245, 43, 58, calc(var(--on) * 0.1)), transparent 45%),
+    linear-gradient(180deg, rgba(47, 107, 255, calc(var(--on) * 0.1)), transparent 45%),
     rgba(4, 4, 4, 0.7);
 }
 .nodeHead {
@@ -150,8 +150,8 @@
   font-size: 12px;
   font-variation-settings: "wdth" 90;
   border: 1px solid currentColor;
-  background: color-mix(in srgb, var(--red) calc(var(--on) * 100%), transparent);
-  border-color: color-mix(in srgb, var(--red) calc(var(--on) * 100%), var(--line-strong));
+  background: color-mix(in srgb, var(--accent) calc(var(--on) * 100%), transparent);
+  border-color: color-mix(in srgb, var(--accent) calc(var(--on) * 100%), var(--line-strong));
   color: color-mix(in srgb, var(--void) calc(var(--on) * 100%), var(--steel));
 }
 .nodeBody {
@@ -180,9 +180,9 @@
   width: 7px;
   height: 7px;
   margin-left: -3.5px;
-  background: var(--red);
+  background: var(--accent);
   transform: rotate(45deg);
-  box-shadow: 0 0 12px 3px rgba(245, 43, 58, 0.7);
+  box-shadow: 0 0 12px 3px rgba(47, 107, 255, 0.7);
   opacity: 0;
 }
 
@@ -265,8 +265,8 @@
 
 .action {
   padding: 14px 12px;
-  border: 1px solid rgba(245, 43, 58, 0.45);
-  background: rgba(245, 43, 58, 0.08);
+  border: 1px solid rgba(47, 107, 255, 0.45);
+  background: rgba(47, 107, 255, 0.08);
 }
 .actionTitle {
   font-size: 1.05rem;
@@ -297,7 +297,7 @@
   width: 8px;
   height: 8px;
   margin-top: 6px;
-  background: var(--red);
+  background: var(--accent);
   transform: rotate(45deg);
 }
 

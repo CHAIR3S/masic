@@ -120,7 +120,7 @@ export function Work() {
                     <Image
                       className={s.strip}
                       src={c.strip}
-                      alt=""
+                      alt={`Web de ${c.name} en ordenador, diseñada y desarrollada por Masic`}
                       sizes="(max-width: 900px) 100vw, 60vw"
                       placeholder="blur"
                     />
@@ -131,7 +131,7 @@ export function Work() {
                   </span>
                 </a>
                 <div className={s.phone} aria-hidden="true">
-                  <Image src={c.mobile} alt="" sizes="220px" placeholder="blur" />
+                  <Image src={c.mobile} alt={`Web de ${c.name} en móvil`} sizes="220px" placeholder="blur" />
                 </div>
                 <p className="sr-only">
                   Capturas de la web de {c.name} en ordenador y en móvil.

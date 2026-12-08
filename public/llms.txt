@@ -1,0 +1,32 @@
+# Masic
+
+> Masic es un estudio de desarrollo de software a medida en España. Diseña y desarrolla webs y landing pages, sistemas de gestión y automatizaciones con inteligencia artificial a partir de cómo trabaja cada negocio, sin paquetes cerrados.
+
+## Servicios
+
+- Webs y landing pages: landing pages, webs de empresa y rediseños con diseño y animación propios, pensados para que quien busca un negocio entienda lo que vale y le escriba.
+- Sistemas de gestión a medida: inventario, ventas, citas y clientes conectados en un mismo sistema. Cuando se vende, el stock se descuenta solo; cuando falta algo, el sistema avisa.
+- Automatizaciones con IA: la inteligencia artificial conectada con las herramientas del negocio para entender lo que piden los clientes (por ejemplo, por WhatsApp), apuntarlo donde toca, hacer la gestión y avisar solo cuando hace falta una persona.
+
+## Cómo trabaja
+
+1. Entiende el negocio: cómo vende, cómo atiende y cómo se organiza.
+2. Detecta oportunidades: dónde se escapan clientes, tiempo o dinero.
+3. Diseña la solución: diseño y alcance cerrados antes de programar.
+4. Desarrolla y prueba por fases, con casos reales del negocio.
+5. Implementa y evoluciona: forma al equipo y sigue mejorando la herramienta.
+
+## Proyectos publicados
+
+- [Aldeco](https://aldeco-landing-page.vercel.app/)
+- [RetroSense](https://retrosense-landing-page.vercel.app/)
+
+## Enlaces de la web
+
+- [Inicio](/)
+- [Diagnóstico gratuito, sin dar datos](/#diagnostico)
+- [Servicios](/#servicios)
+- [Proyectos](/#proyectos)
+- [Cómo trabajamos](/#metodo)
+- [Preguntas frecuentes](/#preguntas)
+- [Contacto](/#contacto)

@@ -10,13 +10,32 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
  * Se desactiva con prefers-reduced-motion; en táctil se mantiene el scroll nativo.
  */
 export function SmoothScroll() {
+  // Si la página cambia de alto (diagnóstico, preguntas frecuentes, imágenes),
+  // se recalculan las posiciones de las animaciones ligadas al scroll.
+  useEffect(() => {
+    let last = document.body.scrollHeight;
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - last) < 2) return;
+      last = h;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+    });
+    ro.observe(document.body);
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
-      wheelMultiplier: 0.95,
+      lerp: 0.1,
+      wheelMultiplier: 1,
       anchors: { offset: 0 },
       autoRaf: false,
     });

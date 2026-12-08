@@ -30,11 +30,10 @@
   font-style: normal;
   color: var(--bone);
 }
-.star {
-  width: 30px;
-  height: 30px;
-  margin-top: 4px;
-  color: var(--red);
+.symbol {
+  width: 46px;
+  height: auto;
+  margin-top: 8px;
 }
 
 .nav ul {
@@ -58,10 +57,10 @@
   margin-top: clamp(56px, 10vh, 120px);
 }
 .mark {
+  display: block;
   width: 100%;
   height: auto;
   color: var(--bone);
-  fill: currentColor;
   opacity: 0.95;
 }
 

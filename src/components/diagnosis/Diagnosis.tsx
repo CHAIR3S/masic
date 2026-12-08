@@ -5,7 +5,7 @@ import { computeResult, flowFor, SOLUTIONS, type Answers, type Question } from "
 import { contactStore, goToContact } from "@/lib/contact-store";
 import { whatsappLink } from "@/lib/site";
 import { Button, LinkButton, ArrowRight } from "../ui/Button";
-import { Star } from "../ui/brand";
+import { Mark } from "../ui/brand";
 import s from "./Diagnosis.module.css";
 
 const PHASES = ["Tu situación", "Tu día a día", "Tu objetivo", "Tu diagnóstico"];
@@ -118,7 +118,7 @@ export function Diagnosis() {
     }
   }
 
-  function sendToCrescit() {
+  function sendToMasic() {
     if (!result) return;
     contactStore.setDiagnosis({ title: result.title, summary: result.summary }, result.topic);
     goToContact(result.topic);
@@ -134,7 +134,7 @@ export function Diagnosis() {
     }));
 
   const progress = done ? 1 : index / flow.length;
-  const wa = result ? whatsappLink(`Hola, Crescit. He hecho el diagnóstico en vuestra web.\n\n${result.summary}`) : null;
+  const wa = result ? whatsappLink(`Hola, Masic. He hecho el diagnóstico en vuestra web.\n\n${result.summary}`) : null;
 
   return (
     <section id="diagnostico" className={s.diag} aria-labelledby="diag-title">
@@ -204,9 +204,7 @@ export function Diagnosis() {
                           {KEYS[i]}
                         </span>
                         <span className={s.optText}>{o.label}</span>
-                        <span className={s.mark} aria-hidden="true">
-                          <Star />
-                        </span>
+                        <span className={s.mark} aria-hidden="true" />
                       </label>
                     );
                   })}
@@ -232,7 +230,7 @@ export function Diagnosis() {
           ) : result ? (
             <div className={s.result} data-leaving={leaving}>
               <div className={s.resultHead}>
-                <Star className={s.resultStar} />
+                <Mark className={s.resultMark} />
                 <p className={s.count}>Tu diagnóstico</p>
                 <h3 ref={resultRef} tabIndex={-1} className={s.headline}>
                   {result.headline}
@@ -285,8 +283,8 @@ export function Diagnosis() {
               </div>
 
               <div className={s.resultCta}>
-                <Button onClick={sendToCrescit} icon={<ArrowRight />}>
-                  Enviar mi diagnóstico a Crescit
+                <Button onClick={sendToMasic} icon={<ArrowRight />}>
+                  Enviar mi diagnóstico a Masic
                 </Button>
                 {wa ? (
                   <LinkButton href={wa} target="_blank" rel="noopener noreferrer" variant="ghost">

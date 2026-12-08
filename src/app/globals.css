@@ -1,21 +1,31 @@
 /* ==========================================================================
-   Crescit — sistema visual
-   Negro puro (coincide con el negro del vídeo del rostro), luz roja de marca
-   como iluminación (no como pintura), blanco hueso y plata para el texto.
+   Masic — sistema visual
+   Azul noche (el fondo del logotipo) como base, y la luz de la marca —del azul
+   cielo al violeta, como los dos trazos de la "M"— como iluminación, no como
+   pintura. Blanco frío y plata azulada para el texto.
    ========================================================================== */
 
 :root {
-  --void: #000000;
-  --bone: #f2f3f5;
-  --silver: #aeb4bd;
-  --steel: #858b94;
-  --line: rgba(242, 243, 245, 0.1);
-  --line-strong: rgba(242, 243, 245, 0.22);
-  --veil: rgba(242, 243, 245, 0.035);
-  --red: #f52b3a;
-  --red-soft: #ff5a66;
-  --ember: #8e0b16;
-  --blood: #2a0206;
+  --void: #070d1d;
+  --surface: #0b1326;
+  --bone: #f4f6fb;
+  --silver: #a9b3c8;
+  --steel: #7f8aa4;
+  --line: rgba(196, 210, 255, 0.11);
+  --line-strong: rgba(196, 210, 255, 0.24);
+  --veil: rgba(196, 210, 255, 0.04);
+
+  /* Luz de la marca: los colores de la "M" */
+  --sky: #12a4ff;
+  --accent: #2f6bff;
+  --accent-soft: #6cb4ff;
+  --violet: #7b3cf6;
+  --deep: #4a2bd6;
+  --abyss: #10123a;
+  --grad: linear-gradient(100deg, #12a4ff 0%, #2f6bff 42%, #7b3cf6 100%);
+  /* Variante más oscura para rellenos con texto blanco encima (contraste AA) */
+  --grad-ink: linear-gradient(100deg, #1a62f5 0%, #4b4cf2 55%, #7b3cf6 100%);
+  --grad-v: linear-gradient(180deg, #12a4ff 0%, #2f6bff 45%, #7b3cf6 100%);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -24,7 +34,7 @@
   --gutter: clamp(20px, 4.2vw, 72px);
   --maxw: 1480px;
   --nav-h: 76px;
-  --cut: 12px; /* esquina recortada: eco del corte diagonal de la "T" del logotipo */
+  --cut: 12px; /* esquina recortada: eco del corte inclinado de las patas de la "M" */
 
   /* Escala tipográfica (relación ~1.333, ajustada con clamp) */
   --fs-hero: clamp(2.6rem, 0.9rem + 5.6vw, 7rem);
@@ -104,8 +114,8 @@ a {
 }
 
 ::selection {
-  background: var(--red);
-  color: var(--void);
+  background: var(--accent);
+  color: #fff;
 }
 
 h1,
@@ -126,7 +136,7 @@ ol {
 /* ---------- Accesibilidad ---------- */
 
 :focus-visible {
-  outline: 2px solid var(--red-soft);
+  outline: 2px solid var(--accent-soft);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -228,13 +238,12 @@ ol {
 }
 .wi {
   display: inline-block;
-  will-change: transform;
 }
 
 /* ---------- Botones ----------
-   Forma propia: rectángulo con la esquina superior derecha recortada, como el
-   remate diagonal de la "T" de CRESCIT. El recorte vive en .btn__bg para que
-   el anillo de foco no quede cortado. */
+   Forma propia: rectángulo con la esquina superior derecha recortada en
+   diagonal, como el corte de las patas de la "M" de Masic. El recorte vive en
+   .btn__bg para que el anillo de foco no quede cortado. */
 
 .btn {
   --btn-h: 54px;
@@ -270,7 +279,7 @@ ol {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--red);
+  background: var(--grad-ink);
   clip-path: inset(0 100% 0 0);
   transition: clip-path 420ms var(--ease-out);
 }
@@ -321,7 +330,7 @@ ol {
     clip-path: inset(0 0 0 0);
   }
   .btn--primary:hover {
-    color: var(--void);
+    color: #fff;
   }
   .btn--ghost:hover {
     color: var(--void);
@@ -369,16 +378,18 @@ ol {
   }
 }
 
-/* ---------- Grano: evita bandas en los degradados rojos ---------- */
+/* ---------- Grano: evita bandas en los degradados ----------
+   Ruido procedural en SVG (0 bytes de red, se rasteriza una vez) y mezcla
+   normal: sin mix-blend-mode, que obligaría a recomponer la capa en cada
+   fotograma mientras los degradados se mueven debajo. */
 
 .grain {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url("/noise.png");
-  background-size: 256px 256px;
-  opacity: 0.55;
-  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: 0.09;
 }
 
 /* ---------- Movimiento reducido ---------- */

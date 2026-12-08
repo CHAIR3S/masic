@@ -3,7 +3,7 @@
   height: 230svh;
   /* Continúa la luz con la que termina el hero: mismo perfil, reflejado */
   background:
-    radial-gradient(130vw 75svh at 50% 0%, #7a0912 0%, rgba(122, 9, 18, 0.55) 38%, transparent 76%),
+    radial-gradient(130vw 75svh at 50% 0%, #3d22c4 0%, rgba(70, 40, 200, 0.55) 38%, transparent 76%),
     var(--void);
 }
 
@@ -34,7 +34,7 @@
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--red);
+  background: var(--accent);
 }
 
 .text {
@@ -54,8 +54,8 @@
 .hot {
   --hot: 0;
   position: relative;
-  color: color-mix(in srgb, var(--red-soft) calc(var(--hot) * 100%), var(--bone));
-  background-image: linear-gradient(var(--red), var(--red));
+  color: color-mix(in srgb, var(--accent-soft) calc(var(--hot) * 100%), var(--bone));
+  background-image: linear-gradient(var(--accent), var(--accent));
   background-repeat: no-repeat;
   background-position: 0 92%;
   background-size: calc(var(--hot) * 100%) 2px;

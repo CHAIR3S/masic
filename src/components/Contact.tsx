@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { contactStore, topicLabels, useContactState, type Topic } from "@/lib/contact-store";
 import { site, whatsappLink } from "@/lib/site";
 import { Button, LinkButton, ArrowRight, ArrowUpRight } from "./ui/Button";
-import { Star } from "./ui/brand";
+import { Mark } from "./ui/brand";
 import s from "./Contact.module.css";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; email: string } | { kind: "error"; code: string };
@@ -20,7 +20,20 @@ export function Contact() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const id = useId();
+
+  // Las luces de fondo solo se animan mientras la sección está en pantalla.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    el.dataset.idle = "true";
+    const io = new IntersectionObserver(([entry]) => {
+      el.dataset.idle = entry.isIntersecting ? "false" : "true";
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // Cuando otra sección pide abrir el contacto se preselecciona su tema;
   // cuando llega un diagnóstico nuevo, se marca para adjuntarlo.
@@ -93,7 +106,7 @@ export function Contact() {
     }
   }
 
-  const wa = whatsappLink("Hola, Crescit. Me gustaría contaros lo que necesito para mi negocio.");
+  const wa = whatsappLink("Hola, Masic. Me gustaría contaros lo que necesito para mi negocio.");
   const errorText =
     status.kind === "error"
       ? status.code === "not_configured"
@@ -111,7 +124,7 @@ export function Contact() {
   });
 
   return (
-    <section id="contacto" className={s.contact} aria-labelledby="contact-title">
+    <section ref={sectionRef} id="contacto" className={s.contact} aria-labelledby="contact-title">
       <div className={s.field} aria-hidden="true">
         <span className={s.g1} />
         <span className={s.g2} />
@@ -147,7 +160,7 @@ export function Contact() {
         <div ref={panelRef} className={s.panel}>
           {status.kind === "sent" ? (
             <div className={s.sent} role="status">
-              <Star className={s.sentStar} />
+              <Mark className={s.sentMark} />
               <p className={s.sentTitle}>Mensaje enviado.</p>
               <p className={s.sentText}>
                 Lo hemos recibido. Te contestaremos a <strong>{status.email}</strong>.
@@ -249,7 +262,7 @@ export function Contact() {
                 <label className={s.check}>
                   <input type="checkbox" name="consent" {...field("consent")} />
                   <span className={s.box} aria-hidden="true" />
-                  <span>Acepto que Crescit use estos datos para responder a mi consulta.</span>
+                  <span>Acepto que Masic use estos datos para responder a mi consulta.</span>
                 </label>
                 {errors.consent ? (
                   <p id={`${id}-consent-err`} className={s.err}>
@@ -257,7 +270,7 @@ export function Contact() {
                   </p>
                 ) : null}
                 <p className={s.legal}>
-                  Responsable: Crescit. Finalidad: responder a tu mensaje. Legitimación: tu consentimiento. No cedemos tus
+                  Responsable: Masic. Finalidad: responder a tu mensaje. Legitimación: tu consentimiento. No cedemos tus
                   datos a terceros salvo obligación legal. Puedes acceder a ellos, corregirlos o pedir que los borremos
                   respondiendo a cualquiera de nuestros correos.
                 </p>

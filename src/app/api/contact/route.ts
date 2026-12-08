@@ -63,7 +63,7 @@ export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   if (!key || !to) return Response.json({ ok: false, code: "not_configured" }, { status: 503 });
-  const from = process.env.CONTACT_FROM_EMAIL || "Crescit <onboarding@resend.dev>";
+  const from = process.env.CONTACT_FROM_EMAIL || "Masic <onboarding@resend.dev>";
 
   const head = [
     `Nombre: ${name}`,

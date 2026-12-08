@@ -8,6 +8,7 @@ import { SystemsService } from "@/components/services/SystemsService";
 import { AutomationService } from "@/components/services/AutomationService";
 import { Work } from "@/components/Work";
 import { Process } from "@/components/Process";
+import { Faq } from "@/components/Faq";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
@@ -25,6 +26,7 @@ export default function Home() {
         <AutomationService />
         <Work />
         <Process />
+        <Faq />
         <Contact />
       </main>
       <Footer />

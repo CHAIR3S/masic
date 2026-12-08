@@ -689,8 +689,8 @@ export function computeResult(answers: Answers): Result {
   const title = secondary ? `${SOLUTIONS[primary].name} + ${lowerFirst(SOLUTIONS[secondary].name)}` : SOLUTIONS[primary].name;
   const headline = `Tu principal oportunidad está en ${SOLUTIONS[primary].area}.`;
 
-  // Resumen para enviar a Crescit
-  const lines: string[] = ["Diagnóstico hecho en la web de Crescit", ""];
+  // Resumen para enviar a Masic
+  const lines: string[] = ["Diagnóstico hecho en la web de Masic", ""];
   for (const q of flow) {
     const chosen = pick(q, answers[q.id]).map((o) => o.label);
     if (chosen.length) lines.push(`${q.short}: ${chosen.join("; ")}`);

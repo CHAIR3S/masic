@@ -2,7 +2,7 @@
   position: relative;
   padding-block: clamp(110px, 15vh, 180px);
   background:
-    radial-gradient(50vw 60vh at 0% 30%, rgba(142, 11, 22, 0.2), transparent 70%),
+    radial-gradient(50vw 60vh at 0% 30%, rgba(84, 46, 222, 0.2), transparent 70%),
     var(--void);
   border-top: 1px solid var(--line);
 }
@@ -66,19 +66,22 @@
 .fill {
   position: absolute;
   inset: 0;
-  background: var(--red);
+  background: var(--grad-v);
   transform-origin: top;
   transform: scaleY(0);
+}
+.track {
+  position: absolute;
+  inset: 0;
 }
 .marker {
   position: absolute;
   left: 50%;
   top: 0;
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
-  color: var(--bone);
-  filter: drop-shadow(0 0 10px rgba(245, 43, 58, 0.8));
+  width: 34px;
+  max-width: none;
+  height: auto;
+  margin: -7px 0 0 -17px;
 }
 
 .item {
@@ -98,7 +101,7 @@
   margin-bottom: 10px;
   font-size: var(--fs-micro);
   font-variation-settings: "wdth" 90;
-  color: var(--red-soft);
+  color: var(--accent-soft);
 }
 .title {
   font-size: clamp(1.55rem, 1rem + 1.6vw, 2.5rem);

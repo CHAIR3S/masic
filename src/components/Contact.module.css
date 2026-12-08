@@ -1,6 +1,6 @@
 /* ---------- Contacto ----------
-   Campo de luz roja en movimiento lento (la referencia de degradados rojos),
-   el mismo lenguaje de luz del hero, aquí como cierre de la página. */
+   Campo de luz azul y violeta en movimiento lento, el mismo lenguaje de luz
+   del hero, aquí como cierre de la página. Se pausa fuera de pantalla. */
 
 .contact {
   position: relative;
@@ -21,14 +21,17 @@
 .field span {
   position: absolute;
   border-radius: 50%;
-  will-change: transform;
+}
+/* Fuera de pantalla las luces se detienen: nada se pinta si nadie lo ve. */
+.contact[data-idle="true"] .field span {
+  animation-play-state: paused;
 }
 .g1 {
   width: 90vw;
   height: 90vw;
   left: -30vw;
   bottom: -55vw;
-  background: radial-gradient(closest-side, rgba(245, 43, 58, 0.55), rgba(142, 11, 22, 0.35) 45%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(47, 107, 255, 0.55), rgba(74, 43, 214, 0.32) 45%, transparent 100%);
   animation: driftA 22s var(--ease-in-out) infinite alternate;
 }
 .g2 {
@@ -36,7 +39,7 @@
   height: 70vw;
   right: -24vw;
   top: -30vw;
-  background: radial-gradient(closest-side, rgba(142, 11, 22, 0.7), rgba(42, 2, 6, 0.5) 55%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(123, 60, 246, 0.6), rgba(30, 18, 90, 0.5) 55%, transparent 100%);
   animation: driftB 26s var(--ease-in-out) infinite alternate;
 }
 .g3 {
@@ -44,7 +47,7 @@
   height: 46vw;
   left: 38vw;
   bottom: -26vw;
-  background: radial-gradient(closest-side, rgba(255, 90, 102, 0.32), transparent 100%);
+  background: radial-gradient(closest-side, rgba(18, 164, 255, 0.34), transparent 100%);
   animation: driftC 18s var(--ease-in-out) infinite alternate;
 }
 @keyframes driftA {
@@ -101,10 +104,8 @@
   );
   position: relative;
   padding: clamp(26px, 3.4vw, 52px);
-  background: rgba(0, 0, 0, 0.62);
+  background: rgba(7, 12, 28, 0.82);
   clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 /* Contorno que sigue también la esquina recortada */
 .panel::before,
@@ -119,7 +120,7 @@
   background: var(--line-strong);
 }
 .panel::after {
-  background: var(--red);
+  background: var(--accent);
   opacity: 0;
 }
 .flash::after {
@@ -183,7 +184,7 @@
 .select select:focus {
   outline: none;
   background: rgba(242, 243, 245, 0.07);
-  box-shadow: inset 0 -2px 0 var(--red-soft);
+  box-shadow: inset 0 -2px 0 var(--accent-soft);
 }
 .f input:not([type="checkbox"]):focus-visible,
 .f textarea:focus-visible,
@@ -191,7 +192,7 @@
   outline: none;
 }
 .f [aria-invalid="true"] {
-  box-shadow: inset 0 -2px 0 var(--red) !important;
+  box-shadow: inset 0 -2px 0 var(--accent) !important;
 }
 
 .select {
@@ -203,7 +204,7 @@
   cursor: pointer;
 }
 .select select option {
-  background: #0d0d0d;
+  background: #0b1224;
   color: var(--bone);
 }
 .select::after {
@@ -221,7 +222,7 @@
 
 .err {
   font-size: var(--fs-micro);
-  color: var(--red-soft);
+  color: var(--accent-soft);
 }
 
 /* ---------- Casilla propia ---------- */
@@ -260,26 +261,26 @@
   top: 2px;
   width: 6px;
   height: 11px;
-  border-right: 2px solid var(--void);
-  border-bottom: 2px solid var(--void);
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
   transform: rotate(45deg) scale(0.6);
   opacity: 0;
   transition: transform 200ms var(--ease-out), opacity 120ms ease;
 }
 .check input:checked + .box {
-  background: var(--red);
-  box-shadow: inset 0 0 0 1px var(--red);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .check input:checked + .box::after {
   opacity: 1;
   transform: rotate(45deg) scale(1);
 }
 .check input:focus-visible + .box {
-  outline: 2px solid var(--red-soft);
+  outline: 2px solid var(--accent-soft);
   outline-offset: 3px;
 }
 .check input[aria-invalid="true"] + .box {
-  box-shadow: inset 0 0 0 1px var(--red);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .check strong {
   color: var(--bone);
@@ -299,8 +300,8 @@
   display: grid;
   gap: 10px;
   padding: 16px 18px;
-  background: rgba(245, 43, 58, 0.07);
-  box-shadow: inset 2px 0 0 var(--red);
+  background: rgba(47, 107, 255, 0.07);
+  box-shadow: inset 2px 0 0 var(--accent);
   animation: diagIn 500ms var(--ease-out) backwards;
 }
 @keyframes diagIn {
@@ -361,7 +362,7 @@
   font-size: var(--fs-small);
   color: var(--bone);
   padding-left: 14px;
-  box-shadow: inset 2px 0 0 var(--red);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 .formError a {
   text-decoration: underline;
@@ -374,16 +375,15 @@
   justify-items: start;
   padding-block: clamp(20px, 6vh, 64px);
 }
-.sentStar {
-  width: 44px;
-  height: 44px;
-  color: var(--red);
-  animation: starIn 900ms var(--ease-out) backwards;
+.sentMark {
+  width: 72px;
+  height: auto;
+  animation: markIn 700ms var(--ease-out) backwards;
 }
-@keyframes starIn {
+@keyframes markIn {
   from {
     opacity: 0;
-    transform: rotate(-120deg) scale(0.6);
+    transform: translateY(10px) scale(0.92);
   }
 }
 .sentTitle {

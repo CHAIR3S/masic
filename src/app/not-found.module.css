@@ -1,0 +1,38 @@
+.page {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-block: 120px 80px;
+  overflow: hidden;
+  background:
+    radial-gradient(70vw 60vh at 85% 110%, rgba(47, 107, 255, 0.32), transparent 70%),
+    radial-gradient(50vw 50vh at 100% 0%, rgba(123, 60, 246, 0.26), transparent 70%),
+    var(--void);
+}
+.inner {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.brand {
+  position: absolute;
+  top: 28px;
+}
+.logo {
+  display: block;
+  width: 132px;
+  height: auto;
+  color: var(--bone);
+}
+.code {
+  font-size: clamp(6rem, 3rem + 14vw, 16rem);
+  font-variation-settings: "wdth" 125;
+  font-weight: 250;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
